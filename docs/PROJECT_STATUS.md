@@ -5,74 +5,121 @@ continue from this file alone._
 
 | | |
 |---|---|
-| Target company | VIP-Autofix |
-| Original website | _(URL or "none")_ |
+| Target company | VIP-Autofix (toiminimi, Y-tunnus 2371555-1), owner Loay Suliman, Lukkotie 3 B, 80100 Joensuu |
+| Original website | https://vipautofixjoensuu.blogspot.com/ (Blogger, 3 posts from 2017 – never linked) |
 | Package | apollo |
 | Languages | fi |
 | Mode | demo |
-| Repository | `vip-autofix-demo` (not created yet) |
-| Live demo | _(not deployed)_ |
+| Repository | https://github.com/samijturunen01/vip-autofix-demo |
+| Live demo | https://samijturunen01.github.io/vip-autofix-demo/ |
 | Starter | Hades Design Technical Starter v2.3.2, initialised 2026-12-05 |
 
 ## Project-specific requirements and user instructions
 
--
+- Start prompt: "Read `C:\VERKKOSIVUT\Prompt.md` and follow its instructions. Target website:
+  VIP-AUTO FIX. Build the Apollo package." No package module (standard Apollo).
 
 ## Conversion strategy
 
-_(summary – details in docs/CONVERSION_STRATEGY.md)_
+Owner-run car wash / detailing hall. Primary goal: a phone call (or WhatsApp) to book a wash time.
+Secondary: booking request form, Facebook "Varaa nyt", price list views, directions. The biggest
+barrier was no prices online (a review says so) – solved with the price board on home, services
+and /hinnasto. Details: docs/CONVERSION_STRATEGY.md, docs/CONVERSION_MEASUREMENT.md.
 
 ## Brand kit
 
-_(Master Prompt §4 – fill in before designing)_
-
-- Logo colours (hex, measured from which file):
-- Colour tokens and the logo colour or brand-in-the-wild source of each:
-- Fonts and the wordmark trait each echoes (earlier demos' fonts may be reused):
-- Motif and the part of the logo it comes from:
-- Brand in the wild (vehicles, signage, workwear, premises):
-- Voice (formality, "me" or company name, sinä/te, existing slogans):
+- **Logo colours** (measured from `source-assets/facebook-raw/vipautofix-fb-037.jpg`, the company's
+  2024 poster; mean of all yellow / black pixels): yellow **#FAF013**, black **#231F1D**. The wordmark is
+  yellow on black (also on the hall sign) → dark base.
+- **Colour tokens** (`src/styles/index.css` @theme):
+  `signal` #FAF013 (logo yellow) · `signal-deep` #D9CF00 (derived, hover) · `signal-ink` #5C5600
+  (derived, text-safe yellow hue) · `carbon` #231F1D (logo black) · `night` #161311, `soot` #2F2A27,
+  `ash` #4A443F (derived carbon steps) · `mist` #C9C2B6 (secondary text on dark) · `hall` #F5F3EC,
+  `foam` #FBFAF6, `line` #DDD8CA (light grounds tinted toward the yellow – the bright wash hall) ·
+  `steel` #57514B (secondary text on light).
+- **Fonts:** Anton (display) echoes the condensed, heavy Impact-style lettering of the "VIP-autofix"
+  wordmark; Archivo Variable with the width axis (body + condensed heavy caps) echoes the
+  "AMMATTITAIDOLLA" line above the wordmark on the poster.
+- **Motifs:** (1) the yellow "AMMATTITAIDOLLA / VIP-autofix" plate the company fits on finished cars
+  (`PlateBadge`, `.plate`); (2) the hyphen of "VIP-autofix" as the eyebrow marker; (3) dotted price
+  leaders from the poster/sign (`.leader`); (4) the yellow/black hazard stripe and skewed panels.
+- **Logo:** traced from the poster with potrace (`public/brand/vip-autofix-wordmark*.svg`), not
+  redrawn. Favicon = "VIP" of the wordmark on black; theme-color #FAF013; OG image shows the logo.
+- **Brand in the wild:** black-and-yellow price sign and "VIP-autofix" sign on a grey building with
+  a yellow facade panel; bright white wash hall with blue hose reels; yellow plates on finished cars;
+  2017 materials used blue + yellow (outdated).
+- **Voice:** short, warm, direct; owner replies with emoji hearts; uses "VIP-Autofix palvelee",
+  "Tervetuloa uudet ja vanhat asiakkaat!", slogan "Ammattitaidolla". Site addresses the customer
+  with *sinä*, refers to the company by name and to the owner as "Loay".
 
 ## Creative direction
 
-_(Master Prompt §4)_
-
-- Hero composition and one-sentence reason (brand identity and conversion):
--
+- Concept **"Kilpi & kiilto"** (plate and shine): the yellow plate and the gloss of a freshly washed
+  car in a bright hall, framed by the black-and-yellow of the company's own signage.
+- **Hero composition:** text on one side, the strongest own photo (red Corvette in the hall) on the
+  other, with the yellow plate overlapping the photo – the phone number and price link must be the
+  first thing a hurried local customer sees, and the photo proves the gloss.
+- **Signature moment "Kiiltoviiva":** a band of yellow-white light sweeps across the hero photo
+  (≈1 s), then the plate drops onto the photo. Decorative layers only; html.intro, cleared after
+  1.6 s; nothing replays on internal navigation; reduced motion → final state.
+- Light "hall wall" sections carry the dark price board like the real sign on the wall.
 
 ## Current phase
 
-Phase 1 – Research
+Phase 14 – handover (deployed).
 
 ## Completed
 
-- Project initialised from the starter (test interface in `src/examples` still present – delete it when the real design is in place).
+- Research (blog, Google profile incl. 89 reviews, Facebook ~240 photos, poster, hall sign).
+- Pages: Etusivu, Palvelut, Autopesu ja sisäpuhdistus, Vahaus ja Ceramic-pinnoite, Hinnasto,
+  Työnäytteet (filters + dialog viewer), Yritys, Yhteystiedot (booking form, click-to-load map,
+  directions), Tietosuojaseloste, 404.
+- Booking form `booking` (demo transport) mirrored in `apps-script/Site.js`.
+- Mobile call bar (Soita ja varaa + WhatsApp).
+- Docs: CONTENT_SOURCES, ASSET_PROVENANCE, IMAGE_REPLACEMENT_LIST, CONVERSION_STRATEGY,
+  CONVERSION_MEASUREMENT, REDESIGN_IMPROVEMENTS (.md + .pdf, visually inspected).
+- `npm run validate` green; `verify:deploy` OK.
 
-## Remaining
+## Remaining (production, after the customer's decision)
 
--
+- Confirm prices, VAT, payment methods, warranty terms, "Vuodesta 1995", registered name,
+  move year, tyre change / repair services (docs/CONTENT_SOURCES.md → Needs confirmation).
+- Refresh Google reviews and rating before launch.
+- Apps Script + invisible Turnstile (`npm run turnstile -- create`), privacy retention decision and
+  approval of the tietosuojaseloste, domain/DNS by the owner, production SEO.
 
 ## Design decisions
 
--
+- All prices shown as "alk." because the sources differ.
+- "Vuodesta 1995" not shown (conflicts with the 2016 registration until clarified).
+- No competitor content, no third-party brand logos ("Lacroe" on the sign is unidentified).
+- Only 5★ Finnish-original reviews quoted; the true 4,6/89 rating always beside them.
 
 ## Known issues
 
--
+- Facebook CDN source URLs in ASSET_PROVENANCE expire (the files are kept locally).
 
 ## Asset permissions
 
--
+All photos are the company's own (Facebook page posts, Google Business uploads) – authorised by
+Master Prompt §8. Plates blurred. See docs/ASSET_PROVENANCE.md.
 
 ## Testing status
 
--
+`npm run validate` (lint, typecheck, 134 unit tests, build, check-dist 0 errors/0 warnings,
+secret scan, 127 Playwright tests incl. axe, cursor, responsive 360–1440, production preview) –
+passing on 2026-12-05. Customer tests: `tests/site/vip-autofix.spec.ts`.
 
 ## Deployment status
 
-Not deployed. Deployment requires the repository variable `DEPLOY_ENABLED=true` and passes `npm run verify:deploy` (docs/DEPLOYMENT.md).
-
+See the table at the top; deploy via GitHub Actions (`DEPLOY_ENABLED=true` on this repository only).
 
 ## Next recommended action
 
-Research the company (Master Prompt §2).
+Present the demo and the PDF report to the owner; collect the confirmations listed above.
+
+## Scripts specific to this project
+
+- `node scripts/project/prepare-photos.mjs` – copies chosen raw photos and blurs plates.
+- `node scripts/project/brand-assets.mjs` – favicon and OG image from the traced wordmark.
+- `npm run images` – responsive WebP/JPEG set.

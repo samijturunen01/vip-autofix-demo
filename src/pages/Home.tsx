@@ -1,4 +1,5 @@
 import { Clock, MapPin, Navigation } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { ctaClick, ExternalLink } from '../core/media/links'
 import { ResponsiveImage } from '../core/media/ResponsiveImage'
@@ -9,6 +10,7 @@ import { Arrow, CallButton, Container, CtaBand, GoogleRating, SectionHead, Whats
 import { WorkGallery } from '../components/WorkGallery'
 import { company } from '../data/company'
 import type { ImageName } from '../core/media/ResponsiveImage'
+import { endIntro, hasIntro } from '../core/intro'
 
 const services: ReadonlyArray<{ no: string; title: string; text: string; price: string; to: string; image: ImageName; alt: string }> = [
   {
@@ -41,6 +43,13 @@ const services: ReadonlyArray<{ no: string; title: string; text: string; price: 
 ]
 
 export function Home() {
+  // The signature moment lasts ≈1.3 s; then the intro state is cleared (it never replays internally).
+  useEffect(() => {
+    if (!hasIntro()) return
+    const t = window.setTimeout(endIntro, 1600)
+    return () => window.clearTimeout(t)
+  }, [])
+
   return (
     <>
       {/* HERO — text on one side, the company's strongest photo on the other; the signature
