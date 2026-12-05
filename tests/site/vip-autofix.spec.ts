@@ -56,12 +56,13 @@ test('gallery filters and opens the full-screen viewer', async ({ page }) => {
 })
 
 test('booking form: demo submission sends nothing and says so', async ({ page }) => {
-  const requests: string[] = []
-  page.on('request', (r) => {
-    if (!r.url().startsWith('http://127.0.0.1') && !r.url().startsWith('data:')) requests.push(r.url())
-  })
   await page.goto(url('/yhteystiedot'))
   await ready(page)
+  const origin = new URL(page.url()).origin
+  const requests: string[] = []
+  page.on('request', (r) => {
+    if (!r.url().startsWith(origin) && !r.url().startsWith('data:')) requests.push(r.url())
+  })
   const form = page.locator('form[data-form="booking"]')
   await form.getByText('Sisä- ja ulkopesu').click()
   await form.getByLabel('Auton merkki ja malli').fill('Toyota Corolla')
