@@ -309,9 +309,9 @@ html.js [data-reveal='in'] { opacity: 1; transform: none; transition: opacity 60
 
 /*
  * SIGNATURE HERO MOMENT – "Kiiltoviiva" (the shine line), ≈1.3 s, once per fresh load:
- *   0.00 s  a band of light in the logo yellow sweeps diagonally across the hero photo, like a
- *           reflection gliding over a freshly coated bonnet;
- *   0.55 s  the yellow VIP-autofix plate drops onto the photo, as the company does on finished cars.
+ *   0.10 s  a band of light in the logo yellow travels along the strip of finished cars, photo by
+ *           photo, like a reflection gliding over freshly coated paint;
+ *   0.55 s  the yellow VIP-autofix plate drops onto the strip, as the company does on finished cars.
  * Only decorative layers move (transform/opacity). The H1, text, CTAs and navigation are final
  * from the first paint. Without html.intro (reduced motion, internal navigation) the final state
  * is shown at once.
@@ -327,8 +327,9 @@ html.js [data-reveal='in'] { opacity: 1; transform: none; transition: opacity 60
   transform: translateX(-160%) skewX(-18deg);
   background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.1) 22%, rgb(255 252 200 / 0.7) 44%, rgb(250 240 19 / 0.85) 50%, rgb(255 252 200 / 0.7) 56%, rgb(255 255 255 / 0.1) 78%, transparent 100%);
 }
-html.intro .shine { opacity: 1; animation: shine-fade 1.25s linear forwards; }
-html.intro .shine::before { animation: shine-sweep 1.05s cubic-bezier(0.55, 0.05, 0.35, 1) 0.1s forwards; }
+/* In the hero strip each photo gets the band a little later (--i), so the light travels along the row. */
+html.intro .shine { opacity: 1; animation: shine-fade 1.35s linear forwards; }
+html.intro .shine::before { animation: shine-sweep 0.7s cubic-bezier(0.55, 0.05, 0.35, 1) calc(0.1s + var(--i, 0) * 0.11s) forwards; }
 html.intro .plate-drop { animation: plate-drop 0.7s var(--ease-out-quart) 0.55s backwards; }
 @keyframes shine-sweep { to { transform: translateX(360%) skewX(-18deg); } }
 @keyframes shine-fade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }

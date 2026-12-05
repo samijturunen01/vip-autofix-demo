@@ -56,17 +56,29 @@ and /hinnasto. Details: docs/CONVERSION_STRATEGY.md, docs/CONVERSION_MEASUREMENT
 
 - Concept **"Kilpi & kiilto"** (plate and shine): the yellow plate and the gloss of a freshly washed
   car in a bright hall, framed by the black-and-yellow of the company's own signage.
-- **Hero composition:** text on one side, the strongest own photo (red Corvette in the hall) on the
-  other, with the yellow plate overlapping the photo – the phone number and price link must be the
-  first thing a hurried local customer sees, and the photo proves the gloss.
-- **Signature moment "Kiiltoviiva":** a band of yellow-white light sweeps across the hero photo
-  (≈1 s), then the plate drops onto the photo. Decorative layers only; html.intro, cleared after
-  1.6 s; nothing replays on internal navigation; reduced motion → final state.
+- **Hero composition** (chosen with Prompt §4 "Choosing the hero composition", rebuilt 2026-12-05):
+  - *Inventory:* ≈240 own photos (Facebook, Google) – many glossy finished cars and interiors in a
+    bright hall, plus the yellow facade; phone photos up to 2048 px, many 960 px; no single
+    showpiece clearly outranks the rest.
+  - *Material in the hero:* yes – strong, authentic, shows the result the customer buys.
+  - *Strongest material:* the volume and variety of finished work (sports car, luxury interior, SUV,
+    van, the Ford with the yellow plate).
+  - *Candidates:* (A) text on one side, one Corvette photo on the other – the first version;
+    (B) oversized headline first, then a strip of five finished cars; (C) typography-led hero with
+    photos in the next section.
+  - *Chosen: B.* A lost because one car shows one job, not the everyday range, and the single large
+    phone photo shows its softness; C lost because it hides strong material. B keeps the H1, value
+    proposition, call button and price link in the first screen; on phones the strip follows the
+    buttons as a swipeable row. Only the first strip photo is the priority image.
+- **Signature moment "Kiiltoviiva":** a band of yellow-white light travels along the strip photo by
+  photo (≈1.2 s), and the yellow plate drops onto the strip's top-left corner (clip + transform, no
+  fade, so contrast never drops). Decorative layers only; html.intro, cleared after 1.6 s; nothing
+  replays on internal navigation; reduced motion → final state.
 - Light "hall wall" sections carry the dark price board like the real sign on the wall.
 
 ## Current phase
 
-Phase 14 – handover (deployed).
+Phase 14 – handover (deployed). Hero rebuilt 2026-12-05 under the updated §4 hero rules.
 
 ## Completed
 

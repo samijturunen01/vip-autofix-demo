@@ -12,7 +12,7 @@ const hero: RouteDef['preload'] = [
     as: 'image',
     type: 'image/webp',
     imagesrcset: ['480', '720', '960', '1280', '1600', '2048'].map((w) => `images/corvette-etu-${w}.webp ${w}w`).join(', '),
-    imagesizes: '(min-width: 1024px) 56vw, calc(100vw - 2.5rem)',
+    imagesizes: '(min-width: 1280px) 236px, (min-width: 1024px) 18vw, (min-width: 640px) 38vw, 68vw',
   },
 ]
 

@@ -1,5 +1,5 @@
 import { Clock, MapPin, Navigation } from 'lucide-react'
-import { useEffect } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { ctaClick, ExternalLink } from '../core/media/links'
 import { ResponsiveImage } from '../core/media/ResponsiveImage'
@@ -42,6 +42,17 @@ const services: ReadonlyArray<{ no: string; title: string; text: string; price: 
   },
 ]
 
+/** Frame width of one strip photo (Prompt §15: sizes = frame, not viewport). Mirrored in src/routes.ts. */
+const HERO_SIZES = '(min-width: 1280px) 236px, (min-width: 1024px) 18vw, (min-width: 640px) 38vw, 68vw'
+
+const heroStrip: ReadonlyArray<{ image: ImageName; title: string; alt: string; position?: string }> = [
+  { image: 'corvette-etu', title: 'Chevrolet Corvette', alt: 'Juuri pesty punainen Chevrolet Corvette kiiltää VIP-Autofixin pesuhallissa', position: 'object-[64%_55%]' },
+  { image: 'sisatila-mercedes-taka', title: 'Mercedes-Benz, takatila', alt: 'Mercedes-Benzin vaaleat takaistuimet puhdistettuina, sininen tunnelmavalo' },
+  { image: 'range-rover', title: 'Range Rover', alt: 'Tummanharmaa Range Rover kiiltää pesuhallin valoissa', position: 'object-[60%_50%]' },
+  { image: 'sprinter', title: 'Mercedes-Benz Sprinter', alt: 'Tummanharmaa Mercedes-Benz Sprinter -pakettiauto pesun jälkeen hallissa' },
+  { image: 'kilpi-etu', title: 'Ford Focus RS', alt: 'Valkoinen Ford Focus RS keltaisen Ammattitaidolla VIP-autofix -kilven kanssa' },
+]
+
 export function Home() {
   // The signature moment lasts ≈1.3 s; then the intro state is cleared (it never replays internally).
   useEffect(() => {
@@ -52,51 +63,70 @@ export function Home() {
 
   return (
     <>
-      {/* HERO — text on one side, the company's strongest photo on the other; the signature
-          "Kiiltoviiva" moment (styles: .shine, .plate-drop) plays only on the photo. */}
+      {/* HERO — oversized headline first, then a strip of the company's own finished cars: the
+          volume and variety of the work is the strongest proof (Prompt §4, recorded in
+          docs/PROJECT_STATUS.md). Signature "Kiiltoviiva": a light band travels along the strip and
+          the yellow plate drops onto it (styles: .shine, .plate-drop). Text and CTAs never move. */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden bg-carbon text-foam">
-        <div aria-hidden="true" className="absolute inset-y-0 left-[44%] hidden w-[30rem] -skew-x-[18deg] bg-soot lg:block" />
-        <Container className="relative grid gap-12 pt-10 pb-16 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:pt-16 lg:pb-20">
-          <div>
-            <p className="eyebrow text-mist">Ammattitaidolla · Lukkotie 3 B, Joensuu</p>
-            <h1 id="hero-title" className="display-xl mt-5">
-              Autopesu, vahaus ja <span className="text-signal">Ceramic-pinnoitus</span> Joensuussa
-            </h1>
-            <p className="lead mt-6 max-w-xl text-mist">
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-[46%] bg-soot [clip-path:polygon(0_28%,100%_0,100%_100%,0_100%)] lg:block" />
+        <Container className="relative pt-10 pb-14 sm:pt-14 lg:pt-14 lg:pb-20">
+          <p className="eyebrow text-mist">Ammattitaidolla · Lukkotie 3 B, Joensuu</p>
+          <h1 id="hero-title" className="display mt-5 max-w-[17ch] text-[clamp(2.6rem,6.4vw,6.1rem)] leading-[0.95] lg:max-w-none">
+            Autopesu, vahaus ja <span className="text-signal">Ceramic-pinnoitus</span> Joensuussa
+          </h1>
+          <div className="mt-6 grid gap-7 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
+            <p className="lead max-w-2xl text-mist">
               Tuo autosi VIP-Autofixin halliin: pestään sisältä ja ulkoa, vahataan tai pinnoitetaan takuulla. Pesuajan saat nopeasti – soita tai laita
               WhatsApp-viesti.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <CallButton location="hero" />
-              <Link to="/hinnasto" className="btn btn-line" onClick={ctaClick('hero', 'hinnasto')}>
-                Katso hinnasto <Arrow />
-              </Link>
+            <div>
+              <div className="flex flex-wrap gap-3">
+                <CallButton location="hero" />
+                <Link to="/hinnasto" className="btn btn-line" onClick={ctaClick('hero', 'hinnasto')}>
+                  Katso hinnasto <Arrow />
+                </Link>
+              </div>
+              <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-[0.98rem] text-mist">
+                <li>
+                  <GoogleRating />
+                </li>
+                <li className="inline-flex items-center gap-2">
+                  <Clock aria-hidden="true" className="size-4 text-signal" /> Ma–pe 8–18 · La 10–18
+                </li>
+              </ul>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[0.98rem] text-mist">
-              <li>
-                <GoogleRating />
-              </li>
-              <li className="inline-flex items-center gap-2">
-                <Clock aria-hidden="true" className="size-4 text-signal" /> Ma–pe 8–18 · La 10–18
-              </li>
-            </ul>
           </div>
 
-          <figure className="relative">
-            <div className="photo-frame aspect-[4/3] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)] ring-1 ring-ash">
-              <ResponsiveImage
-                name="corvette-etu"
-                alt="Juuri pesty punainen Chevrolet Corvette kiiltää VIP-Autofixin valoisassa pesuhallissa"
-                priority
-                fill
-                imgClassName="h-full w-full object-cover object-[40%_55%]"
-                sizes="(min-width: 1024px) 56vw, calc(100vw - 2.5rem)"
-              />
-              <div className="shine" aria-hidden="true" />
+          <div className="relative mt-10 lg:mt-14">
+            <div
+              role="region"
+              aria-label="Kuvia VIP-Autofixin hallista – vieritä sivusuunnassa"
+              tabIndex={0}
+              className="-mx-5 overflow-x-auto px-5 pb-2 [scrollbar-width:thin] sm:-mx-8 sm:px-8 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0"
+            >
+              <ul className="flex snap-x snap-mandatory gap-3 lg:grid lg:grid-cols-5 lg:gap-4">
+                {heroStrip.map((item, i) => (
+                  <li key={item.image} className={`w-[68%] flex-none snap-start sm:w-[38%] lg:w-auto ${i % 2 ? 'lg:mt-10' : ''}`}>
+                    <figure className="photo-frame aspect-[4/5] ring-1 ring-ash" style={{ '--i': i } as CSSProperties}>
+                      <ResponsiveImage
+                        name={item.image}
+                        alt={item.alt}
+                        priority={i === 0}
+                        fill
+                        imgClassName={`h-full w-full object-cover ${item.position ?? ''}`}
+                        sizes={HERO_SIZES}
+                      />
+                      <div className="shine" aria-hidden="true" />
+                      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/90 to-transparent px-3.5 pt-10 pb-3 text-[0.9rem] font-bold text-foam">
+                        {item.title}
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <PlateBadge className="plate-drop absolute -bottom-5 left-4 text-[1.35rem] sm:left-6 sm:text-[1.7rem] lg:-left-6" />
-            <figcaption className="mt-9 hidden text-right text-[0.9rem] text-mist sm:block">Chevrolet Corvette VIP-Autofixin hallissa</figcaption>
-          </figure>
+            <PlateBadge className="plate-drop absolute -top-7 -left-4 hidden text-[1.5rem] lg:inline-flex" />
+          </div>
         </Container>
       </section>
 
