@@ -332,10 +332,11 @@ html.intro .shine::before { animation: shine-sweep 1.05s cubic-bezier(0.55, 0.05
 html.intro .plate-drop { animation: plate-drop 0.7s var(--ease-out-quart) 0.55s backwards; }
 @keyframes shine-sweep { to { transform: translateX(360%) skewX(-18deg); } }
 @keyframes shine-fade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+/* No opacity change: the plate keeps full contrast in every frame (it is clipped, not faded). */
 @keyframes plate-drop {
-  from { opacity: 0; transform: translateY(-1.6rem) rotate(-7deg) scale(1.08); }
-  60% { opacity: 1; }
-  to { opacity: 1; transform: none; }
+  from { clip-path: inset(0 0 100% 0 round 0.5em); transform: translateY(-1.6rem) rotate(-7deg) scale(1.08); }
+  45% { clip-path: inset(0 0 0 0 round 0.5em); }
+  to { clip-path: inset(0 0 0 0 round 0.5em); transform: none; }
 }
 
 /* Photo hover in galleries. */
