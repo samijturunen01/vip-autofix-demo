@@ -12,8 +12,29 @@
  * Define the customer's tokens in @theme (colours, fonts, spacing scale …) and build the design
  * in the project's own components.
  */
+/*
+ * VIP-Autofix brand kit (docs/PROJECT_STATUS.md → Brand kit).
+ * Logo colours measured from the company's own poster: signal yellow #FAF013, carbon #231F1D.
+ * The logo is yellow on black, so the base is dark; light "hall" sections echo the bright wash hall.
+ */
 @theme {
-  /* Customer design tokens, e.g. --color-brand: …; --font-display: …; */
+  --color-signal: #faf013; /* logo yellow */
+  --color-signal-deep: #d9cf00; /* derived: hover on yellow fills */
+  --color-signal-ink: #5c5600; /* derived: yellow hue dark enough for text on light grounds */
+  --color-carbon: #231f1d; /* logo black */
+  --color-night: #161311; /* derived: deepest carbon */
+  --color-soot: #2f2a27; /* derived: raised carbon surface */
+  --color-ash: #4a443f; /* derived: carbon line on dark */
+  --color-mist: #c9c2b6; /* derived: secondary text on dark (8.9:1 on carbon) */
+  --color-hall: #f5f3ec; /* light ground tinted toward the yellow */
+  --color-foam: #fbfaf6; /* brightest surface */
+  --color-line: #ddd8ca; /* divider on light */
+  --color-steel: #57514b; /* secondary text on light (7.1:1 on hall) */
+
+  --font-display: 'Anton', 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+  --font-sans: 'Archivo Variable', 'Archivo', system-ui, 'Segoe UI', sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 @layer base {
@@ -110,4 +131,217 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+
+/* ---------------------------------------------------------------- VIP-Autofix design system */
+
+@layer base {
+  html {
+    --header-offset: 4.25rem;
+    background: var(--color-night);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-variation-settings: 'wdth' 100;
+    color: var(--color-carbon);
+    background: var(--color-hall);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline-color: var(--color-signal);
+    box-shadow: 0 0 0 6px var(--color-carbon);
+  }
+  .on-light :focus-visible {
+    outline-color: var(--color-carbon);
+    box-shadow: 0 0 0 6px var(--color-signal);
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-carbon);
+  }
+}
+
+@layer components {
+  /* Anton echoes the condensed, heavy lettering of the VIP-autofix wordmark. */
+  .display, .display-xl, .display-lg, .display-md, .display-sm {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: 0.002em;
+    text-wrap: balance;
+  }
+  .display-xl { font-size: clamp(2.75rem, 7.2vw, 6.25rem); }
+  .display-lg { font-size: clamp(2.35rem, 5vw, 4.25rem); }
+  .display-md { font-size: clamp(1.9rem, 3.4vw, 2.85rem); line-height: 1.04; }
+  .display-sm { font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.08; }
+
+  /* Heavy condensed caps – like "AMMATTITAIDOLLA" above the wordmark on the company's poster. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 800;
+    font-variation-settings: 'wdth' 80;
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  /* The hyphen of "VIP-autofix" as a section marker. */
+  .eyebrow::before {
+    content: '';
+    width: 1.35rem;
+    height: 0.36rem;
+    border-radius: 2px;
+    background: var(--color-signal);
+    flex: none;
+  }
+  .on-light .eyebrow::before {
+    background: var(--color-carbon);
+    box-shadow: inset 0 -0.18rem 0 var(--color-signal);
+  }
+
+  .lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.55; }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 0.55rem;
+    padding: 0.8rem 1.4rem;
+    font-weight: 800;
+    font-variation-settings: 'wdth' 88;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    text-align: center;
+    transition: background-color 160ms, color 160ms, border-color 160ms, transform 160ms var(--ease-out-quart);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-signal { background: var(--color-signal); color: var(--color-carbon); box-shadow: inset 0 0 0 2px var(--color-carbon), 0 0 0 2px var(--color-signal); }
+  .btn-signal:hover { background: var(--color-signal-deep); }
+  .on-light .btn-signal { box-shadow: inset 0 0 0 2px var(--color-carbon); }
+  .btn-line { border: 2px solid currentColor; color: inherit; }
+  .btn-line:hover { background: var(--color-signal); color: var(--color-carbon); border-color: var(--color-signal); }
+  .on-light .btn-line:hover { border-color: var(--color-carbon); }
+  .btn-carbon { background: var(--color-carbon); color: var(--color-foam); }
+  .btn-carbon:hover { background: var(--color-soot); }
+  .btn-sm { min-height: 2.75rem; padding: 0.55rem 1rem; font-size: 0.98rem; }
+
+  .text-link {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--color-signal);
+  }
+  .on-light .text-link { text-decoration-color: var(--color-carbon); }
+  .text-link:hover { text-decoration-thickness: 4px; }
+
+  /* Dotted leaders like the company's price sign ("Penkkien pesu ....... 50 €"). */
+  .leader {
+    flex: 1;
+    min-width: 1.5rem;
+    margin: 0 0.5rem 0.38em;
+    border-bottom: 3px dotted currentColor;
+    opacity: 0.55;
+  }
+
+  /*
+   * The plate badge: the yellow "AMMATTITAIDOLLA VIP-autofix" plate the company fits on finished
+   * cars (see the Ford Focus RS photos). The recurring motif of the site.
+   */
+  .plate {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.16em;
+    border-radius: 0.5em;
+    background: var(--color-signal);
+    color: var(--color-carbon);
+    padding: 0.42em 0.85em 0.5em;
+    box-shadow: inset 0 0 0 0.16em var(--color-carbon), inset 0 0 0 0.24em var(--color-signal), 0 0.6em 1.6em -0.6em rgb(0 0 0 / 0.55);
+  }
+  .plate-top {
+    font-weight: 800;
+    font-variation-settings: 'wdth' 75;
+    font-size: 0.5em;
+    letter-spacing: 0.14em;
+    line-height: 1;
+  }
+
+  .card-dark { background: var(--color-soot); border: 1px solid var(--color-ash); border-radius: 0.9rem; }
+  .card-light { background: var(--color-foam); border: 1px solid var(--color-line); border-radius: 0.9rem; }
+
+  .photo-frame { position: relative; overflow: hidden; border-radius: 0.9rem; background: var(--color-soot); }
+  .photo-frame img { height: 100%; width: 100%; object-fit: cover; }
+
+  .form-status:not(:empty) {
+    border-radius: 0.7rem;
+    border: 2px solid var(--color-carbon);
+    background: var(--color-signal);
+    padding: 1rem 1.2rem;
+    font-weight: 700;
+    color: var(--color-carbon);
+  }
+  .chip-check {
+    appearance: none;
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    display: grid;
+    place-content: center;
+  }
+  .chip-check::after { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-signal); transform: scale(0); transition: transform 120ms; }
+  .chip-check:checked::after { transform: scale(1); }
+  .chip-check:focus-visible { outline: 3px solid var(--color-carbon); outline-offset: 3px; box-shadow: none; }
+}
+
+/* Scroll reveal for below-the-fold content (useReveal). Visible without JS and with reduced motion. */
+html.js [data-reveal='pending'] { opacity: 0; transform: translateY(1.25rem); }
+html.js [data-reveal='in'] { opacity: 1; transform: none; transition: opacity 600ms var(--ease-out-quart), transform 700ms var(--ease-out-quart); }
+
+/*
+ * SIGNATURE HERO MOMENT – "Kiiltoviiva" (the shine line), ≈1.3 s, once per fresh load:
+ *   0.00 s  a band of light in the logo yellow sweeps diagonally across the hero photo, like a
+ *           reflection gliding over a freshly coated bonnet;
+ *   0.55 s  the yellow VIP-autofix plate drops onto the photo, as the company does on finished cars.
+ * Only decorative layers move (transform/opacity). The H1, text, CTAs and navigation are final
+ * from the first paint. Without html.intro (reduced motion, internal navigation) the final state
+ * is shown at once.
+ */
+.shine { position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0; }
+.shine::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 38%;
+  transform: translateX(-160%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.05) 25%, rgb(255 253 214 / 0.55) 46%, rgb(250 240 19 / 0.65) 52%, rgb(255 255 255 / 0.05) 75%, transparent 100%);
+  mix-blend-mode: screen;
+}
+html.intro .shine { opacity: 1; animation: shine-fade 1.25s linear forwards; }
+html.intro .shine::before { animation: shine-sweep 1.05s cubic-bezier(0.55, 0.05, 0.35, 1) 0.1s forwards; }
+html.intro .plate-drop { animation: plate-drop 0.7s var(--ease-out-quart) 0.55s backwards; }
+@keyframes shine-sweep { to { transform: translateX(360%) skewX(-18deg); } }
+@keyframes shine-fade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes plate-drop {
+  from { opacity: 0; transform: translateY(-1.6rem) rotate(-7deg) scale(1.08); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+/* Photo hover in galleries. */
+.zoom-on-hover img { transition: transform 600ms var(--ease-out-quart); }
+.zoom-on-hover:hover img { transform: scale(1.035); }
+@media (prefers-reduced-motion: reduce) {
+  .zoom-on-hover:hover img { transform: none; }
 }

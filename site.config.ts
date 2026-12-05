@@ -118,27 +118,27 @@ export const site = {
     productionUrl: '',
   },
   business: {
-    legalName: '',
-    businessId: '',
-    phone: '',
-    email: '',
-    address: { street: '', postalCode: '', city: '', country: 'FI' },
-    areaServed: [],
-    sameAs: [],
-    schemaType: 'LocalBusiness',
+    legalName: 'VIP-Autofix',
+    businessId: '2371555-1',
+    phone: '044 299 1442',
+    email: 'vipautofix@gmail.com',
+    address: { street: 'Lukkotie 3 B', postalCode: '80100', city: 'Joensuu', country: 'FI' },
+    areaServed: ['Joensuu'],
+    sameAs: ['https://www.facebook.com/profile.php?id=100063626348047'],
+    schemaType: 'AutoWash',
   },
   seo: {
     titleTemplate: '%s | VIP-Autofix',
-    ogImage: '',
-    ogImageAlt: '',
+    ogImage: 'og-vip-autofix.jpg',
+    ogImageAlt: 'VIP-autofix – keltainen logo mustalla pohjalla ja kiiltävä punainen urheiluauto pesuhallissa',
   },
   forms: {
     captchaAction: 'contact',
   },
   privacy: {
-    updated: '2026-12-03',
+    updated: '2026-12-05',
     retention: {},
-    embeds: [],
+    embeds: ['google-maps'],
   },
   integrations: {
     analytics: { selected: false, provider: 'ga4' },
@@ -146,6 +146,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['anton-latin-400-normal', 'archivo-latin-wdth-normal'],
   },
 } satisfies SiteConfig as SiteConfig
