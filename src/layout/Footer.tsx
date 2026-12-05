@@ -56,7 +56,7 @@ export function Footer() {
           <dl className="mt-4 space-y-1">
             {company.hours.map((h) => (
               <div key={h.short} className="flex gap-3">
-                <dt className="w-12 font-bold text-foam">{h.short}</dt>
+                <dt className="w-16 font-bold text-foam">{h.short}</dt>
                 <dd>{h.time}</dd>
               </div>
             ))}
@@ -85,10 +85,10 @@ export function Footer() {
           <p>
             © VIP-Autofix · Y-tunnus {site.business.businessId}
           </p>
-          <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <PrivacyLink className="underline underline-offset-4 hover:text-foam" />
             <DemoNotice className="text-mist">– Hades Designin konsepti VIP-Autofixille, ei yrityksen virallinen verkkosivusto.</DemoNotice>
-          </p>
+          </div>
         </div>
       </div>
     </footer>

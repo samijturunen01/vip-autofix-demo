@@ -47,7 +47,7 @@ export function Home() {
           "Kiiltoviiva" moment (styles: .shine, .plate-drop) plays only on the photo. */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden bg-carbon text-foam">
         <div aria-hidden="true" className="absolute inset-y-0 left-[44%] hidden w-[30rem] -skew-x-[18deg] bg-soot lg:block" />
-        <Container className="relative grid gap-10 pt-10 pb-14 sm:pt-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-12 lg:pt-16 lg:pb-20">
+        <Container className="relative grid gap-12 pt-10 pb-16 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:pt-16 lg:pb-20">
           <div>
             <p className="eyebrow text-mist">Ammattitaidolla · Lukkotie 3 B, Joensuu</p>
             <h1 id="hero-title" className="display-xl mt-5">
@@ -86,7 +86,7 @@ export function Home() {
               <div className="shine" aria-hidden="true" />
             </div>
             <PlateBadge className="plate-drop absolute -bottom-5 left-4 text-[1.35rem] sm:left-6 sm:text-[1.7rem] lg:-left-6" />
-            <figcaption className="mt-9 text-right text-[0.9rem] text-mist">Chevrolet Corvette VIP-Autofixin hallissa</figcaption>
+            <figcaption className="mt-9 hidden text-right text-[0.9rem] text-mist sm:block">Chevrolet Corvette VIP-Autofixin hallissa</figcaption>
           </figure>
         </Container>
       </section>

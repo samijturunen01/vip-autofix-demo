@@ -93,8 +93,8 @@ function ServicePage({ c }: { c: ServiceContent }) {
                   <p className="mt-2 text-steel">{o.text}</p>
                   <ul className="mt-5 space-y-2.5">
                     {o.rows.map((r) => (
-                      <li key={r.name + (r.note ?? '')} className="flex items-end">
-                        <span className="font-semibold">{r.note ? `Takuu ${r.note.replace('takuu ', '')}` : r.name}</span>
+                      <li key={r.name} className="flex items-end">
+                        <span className="font-semibold">{r.name}</span>
                         <span aria-hidden="true" className="leader" />
                         <span className="font-display text-[1.6rem] leading-none whitespace-nowrap">
                           <span className="mr-1 font-sans text-[0.85rem] font-bold text-steel">alk.</span>

@@ -1,7 +1,7 @@
 import { ArrowRight, MessageCircle, Phone, Star } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
 import { ctaClick, ExternalLink, PhoneLink } from '../core/media/links'
+import { SectionLink } from '../core/routing/links'
 import { site } from '../core/runtime'
 import { company, whatsappHref } from '../data/company'
 
@@ -32,10 +32,10 @@ export function WhatsAppLink({ location, className = 'btn btn-line', children = 
 
 export function BookLink({ location, className = 'btn btn-line', children = 'Varaa aika lomakkeella' }: { location: string; className?: string; children?: ReactNode }) {
   return (
-    <Link to={BOOK_PATH} className={className} onClick={ctaClick(location, 'varaa_lomake')}>
+    <SectionLink to={BOOK_PATH} className={className} onClick={ctaClick(location, 'varaa_lomake')}>
       {children}
       <Arrow />
-    </Link>
+    </SectionLink>
   )
 }
 

@@ -3,7 +3,8 @@ import { ClickToLoadEmbed } from '../core/media/ClickToLoadEmbed'
 import { ctaClick, EmailLink, ExternalLink, PhoneLink } from '../core/media/links'
 import { site } from '../core/runtime'
 import { BookingForm } from '../components/BookingForm'
-import { Container, PageHero, CallButton, WhatsAppLink } from '../components/ui'
+import { SectionLink } from '../core/routing/links'
+import { Arrow, Container, PageHero, CallButton, WhatsAppLink } from '../components/ui'
 import { company, whatsappHref } from '../data/company'
 
 export function Contact() {
@@ -16,6 +17,9 @@ export function Contact() {
       >
         <CallButton location="contact_hero" />
         <WhatsAppLink location="contact_hero" />
+        <SectionLink to="/yhteystiedot#varaa" className="btn btn-line">
+          Jätä aikapyyntö <Arrow />
+        </SectionLink>
       </PageHero>
 
       <section aria-labelledby="yhteys-otsikko" className="on-light bg-foam">
@@ -52,7 +56,7 @@ export function Contact() {
         </Container>
       </section>
 
-      <section id="varaa" aria-labelledby="varaa-otsikko" className="on-light scroll-mt-24 bg-hall">
+      <section id="varaa" aria-labelledby="varaa-otsikko" className="on-light bg-hall">
         <Container className="grid gap-12 py-20 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
           <div>
             <p className="eyebrow">Aikapyyntö</p>

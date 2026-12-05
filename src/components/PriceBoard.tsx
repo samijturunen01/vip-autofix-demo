@@ -22,11 +22,12 @@ function Rows({ rows, from }: { rows: readonly PriceRow[]; from: boolean }) {
   )
 }
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+function Group({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
   return (
     <div>
-      <h3 className="mb-4 border-b-2 border-signal pb-2 text-[0.85rem] font-extrabold tracking-[0.18em] text-mist uppercase [font-variation-settings:'wdth'_80]">{title}</h3>
-      {children}
+      <h3 className="border-b-2 border-signal pb-2 text-[0.85rem] font-extrabold tracking-[0.18em] text-mist uppercase [font-variation-settings:'wdth'_80]">{title}</h3>
+      {sub ? <p className="mt-2 text-[0.95rem] text-mist">{sub}</p> : null}
+      <div className="mt-4">{children}</div>
     </div>
   )
 }
@@ -47,10 +48,10 @@ export function PriceBoard({ compact = false }: { compact?: boolean }) {
           <Rows rows={prices.washes} from />
         </Group>
         <div className="space-y-10">
-          <Group title="Pesu + vahaus">
+          <Group title="Pesu + vahaus" sub="Pesu sisältä ja ulkoa sekä vahaus">
             <Rows rows={prices.wax} from />
           </Group>
-          <Group title="Pesu + Ceramic-pinnoite">
+          <Group title="Pesu + Ceramic-pinnoite" sub="Pesu sisältä ja ulkoa sekä Ceramic-pinnoite">
             <Rows rows={prices.ceramic} from />
           </Group>
         </div>

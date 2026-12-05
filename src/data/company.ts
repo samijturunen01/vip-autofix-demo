@@ -52,13 +52,13 @@ export const prices = {
     { name: 'Penkkien pesu', price: '50 €' },
   ] satisfies PriceRow[],
   wax: [
-    { name: 'Pesu sisältä ja ulkoa + vahaus', note: 'takuu 1 vuosi', price: '100 €' },
-    { name: 'Pesu sisältä ja ulkoa + vahaus', note: 'takuu 2 vuotta', price: '180 €' },
+    { name: 'Takuu 1 vuosi', price: '100 €' },
+    { name: 'Takuu 2 vuotta', price: '180 €' },
   ] satisfies PriceRow[],
   ceramic: [
-    { name: 'Pesu sisältä ja ulkoa + Ceramic', note: 'takuu 3 vuotta', price: '300 €' },
-    { name: 'Pesu sisältä ja ulkoa + Ceramic', note: 'takuu 4 vuotta', price: '400 €' },
-    { name: 'Pesu sisältä ja ulkoa + Ceramic', note: 'takuu 5 vuotta', price: '500 €' },
+    { name: 'Takuu 3 vuotta', price: '300 €' },
+    { name: 'Takuu 4 vuotta', price: '400 €' },
+    { name: 'Takuu 5 vuotta', price: '500 €' },
   ] satisfies PriceRow[],
 }
 
